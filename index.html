@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <title>love you</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f8f0f0;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .card {
+            width: 100%;
+            max-width: 320px;
+            min-height: 440px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+        
+        .card.open .card-inner {
+            transform: rotateY(-180deg);
+        }
+        
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            min-height: 440px;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #f7cac9, #fce1e1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        
+        .card-front h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 600;
+            color: #4a2c2a;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .card-back {
+            background: #fff;
+            transform: rotateY(180deg);
+            padding: 15px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* photo stack */
+        .photos {
+            position: relative;
+            width: 100%;
+            max-width: 240px;
+            height: 200px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .photo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.6s ease;
+            cursor: pointer;
+        }
+        
+        /* posisi tumpukan */
+        .photo:nth-child(1) {
+            transform: rotate(-8deg);
+            z-index: 1;
+        }
+        
+        .photo:nth-child(2) {
+            transform: rotate(4deg);
+            z-index: 2;
+        }
+        
+        .photo:nth-child(3) {
+            transform: rotate(0deg);
+            z-index: 3;
+        }
+        
+        /* foto aktif muncul di atas */
+        .photo.active {
+            z-index: 10;
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .message {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-weight: bold;
+            color: #444;
+            margin: 10px 0 5px 0;
+        }
+        
+        .card-back p {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            line-height: 1.4;
+            margin: 10px 0;
+            color: #555;
+        }
+        
+        .play-btn {
+            padding: 8px 15px;
+            border: none;
+            background: #e57373;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: auto;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            min-height: 36px;
+        }
+        
+        .play-btn:hover {
+            background: #c62828;
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .card {
+                max-width: 300px;
+            }
+            
+            .photos {
+                height: 180px;
+                max-width: 220px;
+            }
+            
+            .card-front,
+            .card-back {
+                min-height: 400px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                max-width: 280px;
+            }
+            
+            .card-front {
+                padding: 15px;
+            }
+            
+            .card-back {
+                padding: 12px;
+            }
+            
+            .photos {
+                height: 160px;
+                max-width: 200px;
+                margin: 8px 0;
+            }
+            
+            .card-front,
+            .card-back {
+                min-height: 380px;
+            }
+            
+            .message {
+                margin: 8px 0 5px 0;
+            }
+            
+            .card-back p {
+                margin: 8px 0;
+            }
+            
+            .play-btn {
+                padding: 6px 12px;
+                margin-top: 8px;
+            }
+        }
+
+        /* Very small mobile */
+        @media (max-width: 320px) {
+            .card {
+                max-width: 260px;
+            }
+            
+            .photos {
+                height: 140px;
+                max-width: 180px;
+            }
+            
+            .card-front,
+            .card-back {
+                min-height: 360px;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                align-items: flex-start;
+                padding: 10px;
+            }
+            
+            .card {
+                margin: 10px 0;
+            }
+            
+            .photos {
+                height: 120px;
+            }
+            
+            .card-front,
+            .card-back {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" onclick="this.classList.toggle('open')">
+        <div class="card-inner">
+
+            <div class="card-front">
+                <h1>Selamat memulai perkuliahan sayang 💕</h1>
+            </div>
+            <div class="card-back">
+                <div class="photos" id="photo-stack">
+                    <img src="photo1.jpg" alt="Photo 1" class="photo active">
+                    <img src="photo2.jpg" alt="Photo 2" class="photo">
+                    <img src="photo3.jpg" alt="Photo 3" class="photo">
+                    <img src="photo4.jpg" alt="Photo 4" class="photo">
+                    <img src="photo5.jpg" alt="Photo 5" class="photo">
+                    <img src="photo6.jpg" alt="Photo 6" class="photo">
+                    <img src="photo7.jpg" alt="Photo 7" class="photo">
+                    <img src="photo8.jpg" alt="Photo 8" class="photo">
+                </div>
+                <div class="message">Wishing us the best day</div>
+                <p>
+                    Aku tahu perjalananmu ga selalu mudah, but i believe, u can through it all. Jangan lupa istirahat dan tetap jaga kesehatan yaa, i always be there for you. 💖
+                </p>
+                <button class="play-btn" onclick="playMusic(event)">▶ Play Song</button>
+                <audio id="bg-music" src="song.mp3"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ganti foto aktif saat diklik
+        const photos = document.querySelectorAll(".photo");
+        let current = 0;
+
+        photos.forEach((photo, index) => {
+            photo.addEventListener("click", (e) => {
+                e.stopPropagation(); // biar ga bikin kartu balik
+
+                photos[current].classList.remove("active");
+                current = (current + 1) % photos.length;
+                photos[current].classList.add("active");
+            });
+        });
+
+        function playMusic(e) {
+            e.stopPropagation();
+            const music = document.getElementById("bg-music");
+            if (music.paused) {
+                music.play();
+                e.target.textContent = "⏸ Pause Song";
+            } else {
+                music.pause();
+                e.target.textContent = "▶ Play Song";
+            }
+        }
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
